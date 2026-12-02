@@ -1776,3 +1776,355 @@ a:hover .arrow {
     font-size: 10px;
   }
 }
+
+
+/* =====================================
+   CERTIFICATES SECTION
+===================================== */
+
+.certificates-section {
+  background: var(--cream);
+}
+
+.certificates-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.certificate-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.certificate-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(48, 33, 23, 0.1);
+}
+
+.certificate-image-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 390px;
+  padding: 15px;
+  border: 0;
+  background: #eee8dc;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.certificate-image-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.4s ease;
+}
+
+.certificate-card:hover .certificate-image-button img {
+  transform: scale(1.025);
+}
+
+.certificate-view {
+  position: absolute;
+  bottom: 25px;
+  right: 25px;
+  padding: 11px 16px;
+  color: white;
+  background: var(--brown);
+  font-size: 11px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.certificate-card:hover .certificate-view {
+  opacity: 1;
+}
+
+.certificate-info {
+  padding: 24px;
+}
+
+.certificate-number {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.certificate-info h3 {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: 500;
+  margin: 12px 0;
+}
+
+.certificate-info p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* CERTIFICATE MODAL */
+
+.certificate-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  background: rgba(20, 14, 10, 0.94);
+  cursor: zoom-out;
+}
+
+.certificate-modal img {
+  max-width: 90%;
+  max-height: 90vh;
+  object-fit: contain;
+  background: white;
+  cursor: default;
+}
+
+.certificate-modal-close {
+  position: absolute;
+  top: 25px;
+  right: 30px;
+  width: 42px;
+  height: 42px;
+  color: white;
+  background: var(--gold);
+  border: 0;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* =====================================
+   CLIENT REVIEWS
+===================================== */
+
+.reviews-section {
+  background: #f0e9dc;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.review-card {
+  padding: 25px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.review-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.review-platform {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.platform-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: var(--brown);
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.review-platform strong,
+.review-platform small {
+  display: block;
+}
+
+.review-platform strong {
+  font-size: 13px;
+}
+
+.review-platform small {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+.review-rating,
+.review-stars {
+  color: #a77b32;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.review-card h3 {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: 500;
+  margin: 5px 0 15px;
+}
+
+.review-quote {
+  font-family: Georgia, serif;
+  color: #625548;
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0 0 22px;
+}
+
+.review-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  font-size: 10px;
+}
+
+.review-footer span {
+  color: var(--muted);
+}
+
+.review-footer strong {
+  color: var(--gold);
+}
+
+.review-source {
+  display: block;
+  margin-top: auto;
+  padding-top: 20px;
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+
+.testimonial-image {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--border);
+  margin-top: 10px;
+}
+
+.review-screenshot {
+  display: block;
+  width: 100%;
+  max-height: 340px;
+  object-fit: contain;
+  background: #171717;
+}
+
+/* =====================================
+   SOCIAL MEDIA WORK
+===================================== */
+
+.social-work-section {
+  background: var(--cream);
+}
+
+.social-work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.social-work-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.social-work-card img {
+  display: block;
+  width: 100%;
+  height: 390px;
+  object-fit: contain;
+  background: #171717;
+}
+
+.social-work-card > div {
+  padding: 24px;
+}
+
+.social-work-card > div > span {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.social-work-card h3 {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: 500;
+  margin: 12px 0;
+}
+
+.social-work-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+  .reviews-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .certificates-grid {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .certificates-grid,
+  .reviews-grid,
+  .social-work-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .certificate-image-button {
+    height: 320px;
+  }
+
+  .certificate-view {
+    opacity: 1;
+  }
+
+  .certificate-modal {
+    padding: 15px;
+  }
+
+  .certificate-modal img {
+    max-width: 100%;
+    max-height: 85vh;
+  }
+
+  .review-card {
+    padding: 20px;
+  }
+
+  .social-work-card img {
+    height: 330px;
+  }
+}

@@ -3,6 +3,12 @@ import { useState } from "react";
 import "./App.css";
 import awaisPhoto from "./assets/images/awais-profile.jpeg";
 
+import certificate1 from "./assets/images/certificate-1.webp";
+import certificate2 from "./assets/images/certificate-2.webp";
+import fiverrReviews from "./assets/images/fiverr-reviews.webp";
+import testimonial1 from "./assets/images/testimonial-1.webp";
+import socialWork from "./assets/images/social-work.webp";
+
 const socialLinks = {
   facebook: "https://www.facebook.com/share/14wbEwNSEwx/?mibextid=wwXIfr",
   instagram: "https://www.instagram.com/awais.naru",
@@ -17,6 +23,9 @@ const navigation = [
   ["Portfolio", "portfolio"],
   ["Writing", "writing"],
   ["Experience", "experience"],
+  ["Certificates", "certificates"],
+  ["Reviews", "reviews"],
+  ["Social Work", "social-work"],
   ["Contact", "contact"],
 ];
 
@@ -82,12 +91,26 @@ const expertise = [
   "Creative Writing",
 ];
 
+const certificates = [
+  {
+    image: certificate1,
+    title: "X & Instagram Account Management",
+    description: "Certified Account Management and Growth Specialist",
+  },
+  {
+    image: certificate2,
+    title: "Internship Certificate",
+    description: "Office of the Assistant Commissioner, Darya Khan",
+  },
+];
+
 function Arrow() {
   return <span className="arrow">↗</span>;
 }
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [selectedCertificate, setSelectedCertificate] = useState(null);
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -476,6 +499,7 @@ function App() {
               </div>
             </article>
           </div>
+
           <p className="portfolio-note">
             Note: These are portfolio categories, not claims of completed client projects.
           </p>
@@ -535,6 +559,105 @@ function App() {
           </div>
         </section>
 
+        {/* CERTIFICATES */}
+        <section className="certificates-section section-padding" id="certificates">
+          <div className="section-heading">
+            <span className="eyebrow">ACHIEVEMENTS & RECOGNITION</span>
+            <h2>Certificates & <em>Achievements.</em></h2>
+            <p>
+              Professional learning, certifications and practical experience.
+            </p>
+          </div>
+
+          <div className="certificates-grid">
+            {certificates.map((certificate, index) => (
+              <article className="certificate-card" key={certificate.title}>
+                <button
+                  type="button"
+                  className="certificate-image-button"
+                  onClick={() => setSelectedCertificate(certificate)}
+                >
+                  <img src={certificate.image} alt={certificate.title} />
+                  <span>View Certificate ↗</span>
+                </button>
+
+                <div className="certificate-info">
+                  <small>CERTIFICATE 0{index + 1}</small>
+                  <h3>{certificate.title}</h3>
+                  <p>{certificate.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* CLIENT REVIEWS */}
+        <section className="reviews-section section-padding" id="reviews">
+          <div className="section-heading">
+            <span className="eyebrow">CLIENT FEEDBACK</span>
+            <h2>Words That <em>Build Trust.</em></h2>
+            <p>Feedback and reviews shared by clients.</p>
+          </div>
+
+          <div className="reviews-grid">
+            <article className="review-card">
+              <div className="review-top">
+                <strong>Fiverr Client Reviews</strong>
+                <span>★★★★★</span>
+              </div>
+              <img
+                className="review-screenshot"
+                src={fiverrReviews}
+                alt="Fiverr client reviews screenshot"
+                loading="lazy"
+              />
+              <small>FIVERR REVIEW SCREENSHOT</small>
+            </article>
+
+            <article className="review-card">
+              <div className="review-top">
+                <strong>X / Twitter Testimonial</strong>
+                <span>★★★★★</span>
+              </div>
+              <img
+                className="review-screenshot"
+                src={testimonial1}
+                alt="Client testimonial screenshot from X"
+                loading="lazy"
+              />
+              <small>CLIENT TESTIMONIAL</small>
+            </article>
+          </div>
+        </section>
+
+        {/* SOCIAL MEDIA WORK */}
+        <section className="social-work-section section-padding" id="social-work">
+          <div className="section-heading">
+            <span className="eyebrow">DIGITAL MEDIA SHOWCASE</span>
+            <h2>Social Media <em>Highlights.</em></h2>
+            <p>
+              A selection of social media content and digital work samples.
+            </p>
+          </div>
+
+          <div className="social-work-grid">
+            <article className="social-work-card">
+              <img
+                src={socialWork}
+                alt="Social media work sample"
+                loading="lazy"
+              />
+              <div>
+                <small>01 / SOCIAL MEDIA</small>
+                <h3>Content & Engagement</h3>
+                <p>
+                  A sample of digital content and social media work.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
         {/* SKILLS */}
         <section className="skills-section section-padding" id="skills">
           <div className="skills-grid">
@@ -580,6 +703,30 @@ function App() {
             </div>
           </div>
         </section>
+
+        {/* CERTIFICATE PREVIEW MODAL */}
+        {selectedCertificate && (
+          <div
+            className="certificate-modal"
+            onClick={() => setSelectedCertificate(null)}
+            role="presentation"
+          >
+            <button
+              type="button"
+              className="certificate-modal-close"
+              onClick={() => setSelectedCertificate(null)}
+              aria-label="Close certificate"
+            >
+              ✕
+            </button>
+
+            <img
+              src={selectedCertificate.image}
+              alt={selectedCertificate.title}
+              onClick={(event) => event.stopPropagation()}
+            />
+          </div>
+        )}
       </main>
 
       {/* FOOTER */}
@@ -587,7 +734,9 @@ function App() {
         <a href="#home" className="footer-brand">AR.</a>
         <p>Muhammad Awais Raza · Digital Humanities · Media · Creativity</p>
         <a href="#home">Back to top ↑</a>
-        <small>© {new Date().getFullYear()} Muhammad Awais Raza. All rights reserved.</small>
+        <small>
+          © {new Date().getFullYear()} Muhammad Awais Raza. All rights reserved.
+        </small>
       </footer>
     </>
   );
